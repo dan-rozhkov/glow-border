@@ -173,10 +173,6 @@ plain classes, and `@keyframes` into `theme.extend.keyframes` in
 
 ---
 
-## Demo
-
-All modes with sliders: [Glow Border Cookbook](https://claude.ai/code/artifact/ff58c6a0-cb8b-4ebb-83a8-65f7a7b9551e)
-
 ## License
 
 MIT
