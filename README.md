@@ -30,7 +30,6 @@ where the CSS is part of the build.
 |---|---|
 | `components/glow.tsx` | Everything in one file. Take this one if unsure |
 | `components/glow-tailwind.tsx` + `styles/glow.css` | Same API, no style injection |
-| `demo/index.html` | Live demo with sliders, opens on double-click |
 
 ## How it works
 
