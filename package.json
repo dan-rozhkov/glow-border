@@ -1,0 +1,12 @@
+{
+  "name": "glow-border",
+  "private": true,
+  "description": "A component to copy, not a package to install.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}

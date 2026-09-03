@@ -1,0 +1,89 @@
+/* ─────────────────────────────────────────────────────────────
+   The moving part lives here, not in classes.
+
+   Import this alongside Tailwind, not instead of it: an
+   @import "tailwindcss" of its own would emit preflight twice.
+
+   @property and @keyframes cannot be expressed as utilities at
+   all, and a cubic-bezier with vars inside an arbitrary value
+   turns into an unreadable string. So JSX carries the geometry
+   and the gradient and rotation live here.
+
+   Rule order below is logic, not formatting: glow-halo clears
+   the background set by glow-layer, glow-steady fills it back
+   in, and glow-off beats every mode. Reorder and the disabled
+   state breaks.
+   ───────────────────────────────────────────────────────────── */
+
+@property --rg-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rg-lap {
+  to { --rg-angle: 1turn; }
+}
+
+/* shared layer: a flat line where the gradient is transparent, plus rotation */
+@utility glow-layer {
+  background-color: var(--rg-off, #2A2A39);
+  animation: rg-lap var(--rg-speed, 5s) infinite;
+  animation-timing-function: cubic-bezier(
+    var(--rg-accel, 0), 0, calc(1 - var(--rg-accel, 0)), 1
+  );
+}
+
+/* halo: the same layer, blurred and unfilled —
+   order matters, this utility clears the glow-layer background */
+@utility glow-halo {
+  inset: calc(var(--rg-halo, 18px) * -0.45);
+  background-color: transparent;
+  filter: blur(var(--rg-halo, 18px));
+  opacity: var(--rg-halo-opacity, 0.4);
+}
+
+/* an arc travels the perimeter */
+@utility glow-arc {
+  background-image: conic-gradient(
+    from var(--rg-angle),
+    transparent 0turn,
+    var(--rg-from, #FFF) calc(var(--rg-arc, .34turn) * .45),
+    var(--rg-to, #FFF) var(--rg-arc, .34turn),
+    transparent min(calc(var(--rg-arc, .34turn) + .07turn), 1turn),
+    transparent 1turn
+  );
+}
+
+/* a narrow head with a long fading tail */
+@utility glow-comet {
+  background-image: conic-gradient(
+    from var(--rg-angle),
+    transparent 0turn,
+    transparent .62turn,
+    color-mix(in srgb, var(--rg-from, #FFF) 32%, transparent) .88turn,
+    color-mix(in srgb, var(--rg-from, #FFF) 85%, transparent) .975turn,
+    var(--rg-to, #FFF) 1turn
+  );
+}
+
+/* a flat border all the way round, no motion */
+@utility glow-steady {
+  background-image: none;
+  background-color: var(--rg-from, #FFF);
+  animation: none;
+}
+
+/* disabled: same geometry, no glow */
+@utility glow-off {
+  background-image: none;
+  background-color: var(--rg-off, #2A2A39);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-layer {
+    animation: none !important;
+    --rg-angle: 210deg;
+  }
+}
