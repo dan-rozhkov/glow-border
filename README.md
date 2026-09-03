@@ -7,7 +7,7 @@ onboarding to say "look here" without an arrow.
 project and edit it as your own code. Nothing installs, nothing auto-updates.
 
 ```bash
-curl -O https://raw.githubusercontent.com/<you>/glow-border/main/components/glow.tsx
+curl -O https://raw.githubusercontent.com/dan-rozhkov/glow-border/main/components/glow.tsx
 ```
 
 ```tsx
